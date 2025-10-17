@@ -1,6 +1,6 @@
 pkgname=qt6-qtlanguageserver
-pkgver=6.9.2
-pkgrel=1
+pkgver=6.10.0
+pkgrel=2
 pkgdesc="An implementation of the Language Server Protocol"
 arch=('x86_64')
 url="https://www.qt.io"
@@ -17,13 +17,14 @@ depends=(
 )
 makedepends=(
     'cmake'
+    'git'
     'ninja'
 )
-source=(https://download.qt.io/archive/qt/${pkgver%.*}/${pkgver}/submodules/${pkgname#*-}-everywhere-src-${pkgver}.tar.xz)
-sha256sums=(781b6eafe1fe1ab7e942fb15dc220b79c602db6efdce7fdc272bf8512c068bee)
+source=(git+https://code.qt.io/qt/${pkgname#*-}#tag=v${pkgver})
+sha256sums=(8f5fb51064bd7be18893e582371034d5ea39edb8ab15b443244c9f36d5af1dbf)
 
 build() {
-    cd ${pkgname#*-}-everywhere-src-${pkgver}
+    cd ${pkgname#*-}
 
     local cmake_args=(
         -B flarebird-build
@@ -41,7 +42,7 @@ build() {
 }
 
 package() {
-    cd ${pkgname#*-}-everywhere-src-${pkgver}
+    cd ${pkgname#*-}
 
     DESTDIR=${pkgdir} cmake --install flarebird-build
 }
